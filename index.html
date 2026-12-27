@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لحمة — دفترك الذكي</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#C0392B; --red-dark:#A93226; --red-light:#FDEDEC;
+  --green:#27AE60; --green-light:#E8F8F5;
+  --amber:#F39C12; --amber-light:#FEF5E7;
+  --blue:#2471A3; --blue-light:#EBF5FB;
+  --purple:#8E44AD; --purple-light:#F4ECF7;
+  --dark:#2C3E50; --muted:#7F8C8D;
+  --gray:#F5F6FA; --border:#E1E4E8;
+  --radius:12px; --shadow:0 2px 8px rgba(0,0,0,.08);
+}
+*{font-family:'Cairo',sans-serif;box-sizing:border-box}
+body{background:var(--gray);color:var(--dark);margin:0;padding-bottom:88px}
+button{cursor:pointer}
+input,select,textarea{font-family:'Cairo',sans-serif}
+.sidebar{display:none}
+.main-content{padding:12px;max-width:100%}
+.page{display:none}
+.page.active{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.top-bar{background:#fff;padding:14px 16px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:8px}
+.top-bar h1{font-size:18px;font-weight:700;margin:0;flex:1}
+.top-bar .back-btn{background:none;border:none;font-size:20px;color:var(--dark);min-width:44px;min-height:44px;border-radius:10px}
+.bottom-nav{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:6px 0;z-index:1000;box-shadow:0 -2px 8px rgba(0,0,0,.05)}
+.bottom-nav .nav-item{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#95A5A6;font-size:11px;padding:4px 10px;min-width:58px;min-height:48px;justify-content:center;border:none;background:none}
+.bottom-nav .nav-item.active{color:var(--red)}
+.bottom-nav .nav-item i{font-size:20px;margin-bottom:2px}
+.card-lahmeh{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:12px;border:none}
+.card-lahmeh h3{font-size:16px;font-weight:700;margin:0 0 8px}
+.card-sub{font-size:13px;color:var(--muted)}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.stat-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:14px}
+.stat-card .label{font-size:12px;color:var(--muted);margin-bottom:4px}
+.stat-card .value{font-size:22px;font-weight:800;color:var(--dark)}
+.stat-card .value small{font-size:12px;font-weight:600;color:var(--muted)}
+.stat-card.red .value{color:var(--red)}
+.stat-card.green .value{color:var(--green)}
+.stat-card.amber .value{color:var(--amber)}
+.stat-card.blue .value{color:var(--blue)}
+.btn-lahmeh{background:var(--red);color:#fff;border:none;border-radius:var(--radius);padding:13px 20px;font-size:15px;font-weight:600;min-height:48px;width:100%;transition:background .2s}
+.btn-lahmeh:hover{background:var(--red-dark);color:#fff}
+.btn-lahmeh:active{transform:scale(.98)}
+.btn-lahmeh.ghost{background:#fff;color:var(--dark);border:1px solid var(--border)}
+.btn-lahmeh.ghost:hover{background:var(--gray)}
+.btn-lahmeh.green{background:var(--green)}
+.btn-lahmeh.green:hover{background:#1E8449}
+.btn-lahmeh.amber{background:var(--amber)}
+.btn-lahmeh.amber:hover{background:#B9770E}
+.btn-lahmeh.blue{background:var(--blue)}
+.btn-lahmeh.blue:hover{background:#1A5276}
+.btn-lahmeh.sm{padding:8px 14px;font-size:13px;min-height:38px;width:auto}
+.btn-lahmeh.danger{background:#E74C3C}
+.form-control-lahmeh{border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;font-size:15px;min-height:46px;width:100%;background:#fff}
+.form-control-lahmeh:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(192,57,43,.15);outline:none}
+.form-label-lahmeh{font-size:13px;font-weight:600;margin-bottom:5px;display:block}
+.form-grid{display:block}
+.alert-lahmeh{border-radius:var(--radius);padding:11px 14px;font-size:13px;border:none;margin-bottom:12px}
+.alert-lahmeh.warning{background:var(--amber-light);color:#B9770E}
+.alert-lahmeh.info{background:var(--blue-light);color:var(--blue)}
+.alert-lahmeh.success{background:var(--green-light);color:#1E8449}
+.alert-lahmeh.danger{background:var(--red-light);color:var(--red)}
+.list-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.list-item:last-child{border-bottom:none}
+.list-item .avatar{width:44px;height:44px;border-radius:50%;background:var(--gray);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.list-item .info{flex:1;min-width:0}
+.list-item .info .name{font-weight:700;font-size:15px}
+.list-item .info .sub{font-size:12px;color:var(--muted)}
+.list-item .amount{font-weight:700;font-size:14px;white-space:nowrap}
+.list-item .amount.red{color:var(--red)}
+.list-item .amount.green{color:var(--green)}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.product-btn{background:#fff;border:2px solid var(--border);border-radius:var(--radius);padding:12px 6px;font-size:13px;font-weight:600;min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.product-btn.selected{border-color:var(--red);background:var(--red-light);color:var(--red)}
+.product-btn small{font-size:10px;color:var(--muted);font-weight:400}
+.product-btn .cat-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-bottom:2px}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.quick-btn{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:14px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;min-height:56px;text-align:right}
+.quick-btn i{font-size:18px;color:var(--red)}
+.tabs{display:flex;gap:6px;background:#fff;padding:6px;border-radius:var(--radius);margin-bottom:12px;box-shadow:var(--shadow);overflow-x:auto}
+.tabs button{flex:1;border:none;background:none;padding:10px;border-radius:8px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.tabs button.active{background:var(--red-light);color:var(--red)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.keypad button{border:1px solid var(--border);background:#fff;border-radius:10px;font-size:20px;font-weight:700;min-height:52px}
+.keypad button:active{background:var(--gray)}
+.empty{text-align:center;padding:40px 20px;color:var(--muted)}
+.empty i{font-size:48px;color:var(--border);margin-bottom:12px;display:block}
+.empty p{font-size:14px;margin-bottom:16px}
+.toast-container{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9999;width:90%;max-width:400px}
+.toast-lahmeh{background:var(--green);color:#fff;padding:12px 16px;border-radius:10px;font-size:14px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.2);margin-bottom:8px;animation:slideDown .25s ease}
+.toast-lahmeh.error{background:var(--red)}
+.toast-lahmeh.warn{background:var(--amber)}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.badge-lahmeh{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.badge-lahmeh.green{background:var(--green-light);color:#1E8449}
+.badge-lahmeh.amber{background:var(--amber-light);color:#B9770E}
+.badge-lahmeh.red{background:var(--red-light);color:var(--red)}
+.badge-lahmeh.blue{background:var(--blue-light);color:var(--blue)}
+.badge-lahmeh.purple{background:var(--purple-light);color:var(--purple)}
+.badge-lahmeh.gray{background:var(--gray);color:var(--muted)}
+.modal-lahmeh{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:2000;display:none;align-items:flex-end;justify-content:center}
+.modal-lahmeh.show{display:flex}
+.modal-lahmeh .sheet{background:#fff;width:100%;max-width:500px;border-radius:20px 20px 0 0;padding:20px;max-height:88vh;overflow-y:auto;animation:slideUp .25s ease}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
+.modal-lahmeh .sheet h3{font-size:18px;font-weight:700;margin:0 0 16px}
+.search-box{position:relative;margin-bottom:12px}
+.search-box input{padding-right:40px}
+.search-box i{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.discount-row{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.discount-row input{flex:1}
+.discount-row .type-toggle{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.discount-row .type-toggle button{border:none;background:#fff;padding:8px 12px;font-size:12px;font-weight:600}
+.discount-row .type-toggle button.active{background:var(--red);color:#fff}
+.month-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.month-picker button{border:1px solid var(--border);background:#fff;border-radius:8px;padding:8px 4px;font-size:12px;font-weight:600}
+.month-picker button.active{background:var(--red);color:#fff;border-color:var(--red)}
+.statement-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.statement-row:last-child{border-bottom:none}
+.statement-row .desc{flex:1}
+.statement-row .amt.red{color:var(--red);font-weight:700}
+.statement-row .amt.green{color:var(--green);font-weight:700}
+.invoice-item{display:flex;gap:8px;align-items:center;margin-bottom:8px;padding:10px;background:var(--gray);border-radius:10px}
+.invoice-item select{flex:2;min-width:0}
+.invoice-item input{width:70px;flex:0 0 70px}
+.invoice-item .item-total{font-weight:700;font-size:13px;min-width:70px;text-align:left}
+.invoice-item .remove-btn{background:none;border:none;color:var(--red);font-size:18px;padding:4px}
+.radio-option{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;cursor:pointer}
+.radio-option.selected{border-color:var(--red);background:var(--red-light)}
+.radio-option input{margin-top:3px}
+.radio-option .radio-text{flex:1}
+.radio-option .radio-title{font-weight:700;font-size:14px}
+.radio-option .radio-desc{font-size:12px;color:var(--muted);margin-top:2px}
+.countdown-badge{display:inline-flex;align-items:center;gap:6px;background:var(--amber-light);color:#B9770E;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600}
+@media(min-width:768px){
+  .main-content{padding:16px;max-width:760px;margin:0 auto}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form-grid .full{grid-column:1/-1}
+  .stat-grid{grid-template-columns:repeat(4,1fr)}
+  .product-grid{grid-template-columns:repeat(4,1fr)}
+  .month-picker{grid-template-columns:repeat(6,1fr)}
+}
+@media(min-width:992px){
+  body{padding-bottom:0;padding-right:260px}
+  .bottom-nav{display:none}
+  .sidebar{display:block;position:fixed;right:0;top:0;bottom:0;width:260px;background:#fff;border-left:1px solid var(--border);padding:22px 14px;overflow-y:auto}
+  .sidebar .brand{font-size:22px;font-weight:800;color:var(--red);margin-bottom:4px}
+  .sidebar .brand-sub{font-size:12px;color:var(--muted);margin-bottom:22px}
+  .sidebar .nav-link{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;color:var(--dark);text-decoration:none;margin-bottom:4px;font-size:14px;font-weight:600;border:none;background:none;width:100%;text-align:right}
+  .sidebar .nav-link:hover{background:var(--gray)}
+  .sidebar .nav-link.active{background:var(--red-light);color:var(--red)}
+  .sidebar .nav-link i{font-size:18px}
+  .main-content{max-width:960px;margin:0 auto;padding:24px}
+  .mobile-topbar{display:none}
+}
+@media(max-width:360px){
+  .stat-card .value{font-size:18px}
+  .bottom-nav .nav-item{min-width:50px;font-size:10px;padding:4px 6px}
+  .product-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="toast-container" id="toastContainer"></div>
+
+<aside class="sidebar">
+  <div class="brand">🥩 لحمة</div>
+  <div class="brand-sub">دفترك الذكي</div>
+  <button class="nav-link active" data-nav="home"><i class="bi bi-house"></i> الرئيسية</button>
+  <button class="nav-link" data-nav="sell"><i class="bi bi-cash-coin"></i> البيع</button>
+  <button class="nav-link" data-nav="ledger"><i class="bi bi-journal-text"></i> الدفتر</button>
+  <button class="nav-link" data-nav="orders"><i class="bi bi-box-seam"></i> الطلبات</button>
+  <button class="nav-link" data-nav="stock"><i class="bi bi-archive"></i> المخزون</button>
+  <button class="nav-link" data-nav="purchases"><i class="bi bi-cart-check"></i> المشتريات</button>
+  <button class="nav-link" data-nav="expenses"><i class="bi bi-receipt"></i> المصروفات</button>
+  <button class="nav-link" data-nav="reports"><i class="bi bi-bar-chart"></i> التقارير</button>
+  <button class="nav-link" data-nav="settings"><i class="bi bi-gear"></i> الإعدادات</button>
+</aside>
+
+<main class="main-content">
+
+  <!-- HOME -->
+  <section class="page active" id="page-home">
+    <div class="top-bar mobile-topbar" style="margin:-12px -12px 12px"><h1>مساء الخير، أبو عدنان 👋</h1></div>
+    <p style="font-size:13px;color:var(--muted);margin:0 0 12px">الجمعة، 27 ديسمبر 2026</p>
+    <div class="stat-grid">
+      <div class="stat-card green"><div class="label">مبيعات اليوم</div><div class="value" id="homeSales">0 <small>ش</small></div></div>
+      <div class="stat-card amber"><div class="label">ديون الزبائن</div><div class="value" id="homeDebts">0 <small>ش</small></div></div>
+      <div class="stat-card blue"><div class="label">ديون الموردين</div><div class="value" id="homeSupplierDebts">0 <small>ش</small></div></div>
+      <div class="stat-card red"><div class="label">مصروف اليوم</div><div class="value" id="homeExpenses">0 <small>ش</small></div></div>
+    </div>
+    <div class="card-lahmeh" id="openingBalanceHome" style="display:none"></div>
+    <div class="card-lahmeh">
+      <h3>⚡ إجراءات سريعة</h3>
+      <div class="quick-grid">
+        <button class="quick-btn" onclick="go('sell')"><i class="bi bi-cart-plus"></i> بيع جديد</button>
+        <button class="quick-btn" onclick="go('purchases')"><i class="bi bi-cart-check"></i> فاتورة شراء</button>
+        <button class="quick-btn" onclick="go('orders')"><i class="bi bi-box-seam"></i> طلب جديد</button>
+        <button class="quick-btn" onclick="go('expenses')"><i class="bi bi-receipt"></i> مصروف جديد</button>
+      </div>
+    </div>
+    <div class="card-lahmeh">
+      <h3>📋 طلبات اليوم</h3>
+      <div id="homeOrders"></div>
+    </div>
+  </section>
+
+  <!-- SELL -->
+  <section class="page" id="page-sell">
+    <div class="top-bar mobile-topbar" style="margin:-12px -12px 12px">
+      <button class="back-btn" onclick="go('home')"><i class="bi bi-arrow-right"></i></button>
+      <h1>بيع جديد</h1>
+    </div>
+    <div class="card-lahmeh">
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input type="text" class="form-control-lahmeh" id="sellSearch" placeholder="ابحث عن صنف..." oninput="renderSellProducts()">
+      </div>
+      <div class="tabs" id="sellCategoryTabs" style="margin-bottom:10px"></div>
+      <div class="product-grid" id="sellProducts"></div>
+      <label class="form-label-lahmeh">الوزن (كغ)</label>
+      <input type="number" class="form-control-lahmeh" id="sellWeight" step="0.1" min="0" placeholder="0.0" oninput="updateSellTotal()">
+      <div class="keypad">
+        <button onclick="pad('1')">1</button><button onclick="pad('2')">2</button><button onclick="pad('3')">3</button>
+        <button onclick="pad('4')">4</button><button onclick="pad('5')">5</button><button onclick="pad('6')">6</button>
+        <button onclick="pad('7')">7</button><button onclick="pad('8')">8</button><button onclick="pad('9')">9</button>
+        <button onclick="pad('.')">.</button><button onclick="pad('0')">0</button>
+        <button onclick="padBack()"><i class="bi bi-backspace"></i></button>
+      </div>
+      <div class="alert-lahmeh info" style="display:flex;justify-content:space-between;align-items:center">
+        <span>السعر للكيلو: <strong id="sellPrice">—</strong> ش</span>
+        <span>الإجمالي: <strong id="sellTotal" style="font-size:18px">0</strong> ش</span>
+      </div>
+      <div class="form-label-lahmeh">خصم (اختياري)</div>
+      <div class="discount-row">
+        <input type="number" class="form-control-lahmeh" id="discountValue" placeholder="0" oninput="updateSellTotal()">
+        <div class="type-toggle">
+          <button id="discTypeAmount" class="active" onclick="setDiscountType('amount')">شيكل</button>
+          <button id="discTypePercent" onclick="setDiscountType('percent')">%</button>
+        </div>
+      </div>
+      <div id="discountPreview" class="alert-lahmeh success" style="display:none"></div>
+      <div class="form-label-lahmeh">طريقة الدفع</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px">
+        <button class="product-btn selected" id="payCash" onclick="setPay('cash')"><i class="bi bi-cash" style="font-size:20px"></i> نقدي</button>
+        <button class="product-btn" id="payDebt" onclick="setPay('debt')"><i class="bi bi-journal" style="font-size:20px"></i> دين</button>
+        <button class="product-btn" id="payBank" onclick="setPay('bank')"><i class="bi bi-bank" style="font-size:20px"></i> بنكي</button>
+      </div>
+      <div id="debtCustomerWrap" style="display:none;margin-bottom:12px">
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <select class="form-control-lahmeh" id="sellCustomer" style="flex:1"></select>
+          <button class="btn-lahmeh sm ghost" onclick="openCustomerModal(true)" style="white-space:nowrap">+ جديد</button>
+        </div>
+      </div>
+      <div id="bankWrap" style="display:none;margin-bottom:12px">
+        <label class="form-label-lahmeh">ملاحظة التحويل البنكي (اختياري)</label>
+        <input class="form-control-lahmeh" id="bankNote" placeholder="رقم التحويل / اسم المُحوِّل">
+      </div>
+      <button class="btn-lahmeh" onclick="confirmSale()"><i class="bi bi-check-lg"></i> تأكيد البيع</button>
+    </div>
+  </section>
+
+  <!-- LEDGER -->
+  <section class="page" id="page-ledger">
+    <div class="top-bar mobile-topbar" style="margin:-12px -12px 12px"><h1>الدفتر</h1></div>
+    <div class="tabs">
+      <button class="active" onclick="ledgerTab('customers',this)">الزبائن</button>
+      <button onclick="ledgerTab('suppliers',this)">الموردين</button>
+    </div>
+    <div id="ledgerCustomers">
+      <div class="alert-lahmeh warning" style="display:flex;justify-content:space-between">
+        <span>إجمالي ديون الزبائن</span><strong id="totalDebts">0 شيكل</strong>
+      </div>
+      <div class="card-lahmeh" id="customersList"></div>
+      <button class="btn-lahmeh ghost" onclick="openCustomerModal()"><i class="bi bi-plus-lg"></i> زبون جديد</button>
+    </div>
+    <div id="ledgerSuppliers" style="display:none">
+      <div class="alert-lahmeh info" style="display:flex;justify-content:space-between">
+        <span>إجمالي ديون الموردين</span><strong id="totalSupplierDebts">0 شيكل</strong>
+      </div>
+      <div class="card-lahmeh" id="suppliersList"></div>
+      <button class="btn-lahmeh ghost" onclick="openSupplierModal()"><i class="bi bi-plus-lg"></i> مورد جديد</button>
+    </div>
+  </section>
+
+  <!-- ORDERS -->
+  <section class="page" id="page-orders">
+    <div class="top-bar mobile-topbar" style="margin:-12px -12px 12px"><h1>الطلبات</h1></div>
+    <div class="tabs">
+      <button class="active" onclick="orderTab('today',this)">اليوم</button>
+      <button onclick="orderTab('all',this)">الكل</button>
+    </div>
+    <div id="ordersList"></div>
+    <button class="btn-lahmeh" onclick="openOrderModal()"><i class="bi bi-plus-lg"></i> طلب جديد</button>
+  </section>
+
+  <!-- STOCK -->
+  <section class="page" id="page-stock">
+    <div class="top-bar mobile-topbar" style="margin:-12px -12px 12px"><h1>المخزون</h1></div>
+    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+      <button class="btn-lahmeh sm" onclick="go('purchases')"><i class="bi bi-cart-check"></i> شراء جديد</button>
+      <button class="btn-lahmeh sm amber" id="openingBalanceBtn" onclick="openOpeningBalance()"><i class="bi bi-box"></i> رصيد أول المدة</button>
+      <button class="btn-lahmeh sm ghost" onclick="openAdjustmentModal()"><i class="bi bi-sliders"></i> تسوية جرد</button>
+    </div>
+    <div id="openingBalanceBanner"></div>
+    <div class="search-box">
+      <i class="bi bi-search"></i>
+      <input type="text" class="form-control-lahmeh" placeholder="بحث عن صنف..." oninput="renderStock(this.value)">
+    </div>
+    <div id="stockList"></div>
+  </section>
+
+  <!-- PURCHASES -->
+  <section class="page" id="page-purchases">
+    <div class="top-bar mobile-topbar" style="margin:-12px -12px 12px"><h1>المشتريات</h1></div>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <button class="btn-lahmeh sm" onclick="openPurchaseModal()"><i class="bi bi-plus-lg"></i> فاتورة شراء جديدة</button>
+    </div>
+    <div class="tabs">
+      <button class="active" onclick="purchaseTab('all',this)">الكل</button>
+      <button onclick="purchaseTab('debt',this)">دين</button>
+      <button onclick="purchaseTab('discount',this)">خصم</button>
+      <button onclick="purchaseTab('pending',this)">معلّق</button>
+    </div>
+    <div id="purchasesList"></div>
+  </section>
+
+  <!-- EXPENSES -->
+  <section class="page" id="page-expenses">
+    <div class="top-bar mobile-topbar" style="margin:-12px -12px 12px"><h1>المصروفات</h1></div>
+    <div class="stat-grid">
+      <div class="stat-card red"><div class="label">مصروف اليوم</div><div class="value" id="expToday">0</div></div>
+      <div class="stat-card"><div class="label">مصروف الشهر</div><div class="value" id="expMonth">0</div></div>
+    </div>
+    <div class="tabs">
+      <button class="active" onclick="expenseTab('instant',this)">لحظية</button>
+      <button onclick="expenseTab('scheduled',this)">مجدولة</button>
+    </div>
+    <div id="expensesList"></div>
+    <button class="btn-lahmeh" onclick="openExpenseModal()"><i class="bi bi-plus-lg"></i> مصروف جديد</button>
+  </section>
+
+  <!-- REPORTS -->
+  <section class="page" id="page-reports">
+    <div class="top-bar mobile-topbar" style="margin:-12px -12px 12px"><h1>التقارير</h1></div>
+    <div class="tabs">
+      <button class="active" onclick="reportTab('sales',this)">المبيعات</button>
+      <button onclick="reportTab('purchases',this)">المشتريات</button>
+      <button onclick="reportTab('debts',this)">الديون</button>
+    </div>
+    <div id="reportContent"></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="page" id="page-settings">
+    <div class="top-bar mobile-topbar" style="margin:-12px -12px 12px"><h1>الإعدادات</h1></div>
+    <div class="card-lahmeh">
+      <h3>🏪 بيانات المحل</h3>
+      <label class="form-label-lahmeh">اسم المحل</label>
+      <input class="form-control-lahmeh" value="محل أبو عدنان للحوم">
+      <label class="form-label-lahmeh" style="margin-top:10px">رقم الهاتف</label>
+      <input class="form-control-lahmeh" value="0599xxxxxx">
+      <button class="btn-lahmeh" style="margin-top:10px" onclick="toast('تم حفظ بيانات المحل')">حفظ</button>
+    </div>
+    <div class="card-lahmeh">
+      <h3>📦 المنتجات والأسعار</h3>
+      <div id="productsSettings"></div>
+      <button class="btn-lahmeh ghost" style="margin-top:8px" onclick="openProductModal()"><i class="bi bi-plus-lg"></i> منتج جديد</button>
+    </div>
+    <div class="card-lahmeh">
+      <h3>💾 النسخ الاحتياطي</h3>
+      <button class="btn-lahmeh ghost" onclick="toast('تم تصدير البيانات (تجريبي)')"><i class="bi bi-download"></i> تصدير البيانات</button>
+    </div>
+  </section>
+
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" data-nav="home"><i class="bi bi-house"></i>الرئيسية</button>
+  <button class="nav-item" data-nav="sell"><i class="bi bi-cash-coin"></i>البيع</button>
+  <button class="nav-item" data-nav="ledger"><i class="bi bi-journal-text"></i>الدفتر</button>
+  <button class="nav-item" data-nav="orders"><i class="bi bi-box-seam"></i>الطلبات</button>
+  <button class="nav-item" data-nav="more"><i class="bi bi-grid"></i>المزيد</button>
+</nav>
+
+<div class="modal-lahmeh" id="modal"><div class="sheet" id="modalSheet"></div></div>
+
+<script>
+/* ================= DATA ================= */
+const CATEGORIES=[
+  {id:'meat',name:'لحوم',color:'#C0392B'},
+  {id:'chicken',name:'دجاج',color:'#F39C12'},
+  {id:'fish',name:'سمك',color:'#2471A3'},
+  {id:'grill',name:'مشاوي',color:'#8E44AD'},
+  {id:'frozen',name:'مجمدات',color:'#27AE60'},
+];
+
+const state={
+  products:[
+    {id:1,name:'كفتة',cat:'meat',price:40,qty:20,avgCost:35},
+    {id:2,name:'كبدة',cat:'meat',price:35,qty:8,avgCost:30},
+    {id:3,name:'لحم أحمر',cat:'meat',price:50,qty:15,avgCost:42},
+    {id:4,name:'دجاج',cat:'chicken',price:22,qty:30,avgCost:18},
+    {id:5,name:'مشاوي',cat:'grill',price:60,qty:10,avgCost:45},
+    {id:6,name:'سمك',cat:'fish',price:30,qty:12,avgCost:22},
+    {id:7,name:'بازيلاء مجمدة',cat:'frozen',price:12,qty:25,avgCost:8},
+    {id:8,name:'بامية مجمدة',cat:'frozen',price:18,qty:20,avgCost:12},
+  ],
+  customers:[
+    {id:1,name:'أبو أحمد',phone:'0599111222',debt:350},
+    {id:2,name:'أم محمد',phone:'0598333444',debt:0},
+    {id:3,name:'أبو خالد',phone:'0597555666',debt:120},
+  ],
+  suppliers:[
+    {id:1,name:'تاجر الجملة — أبو علي',phone:'0597000111',balance:2000},
+    {id:2,name:'مورد الدجاج',phone:'0597222333',balance:0},
+  ],
+  orders:[
+    {id:1,customer:'أبو أحمد',phone:'0599111222',product:'كباب',qty:2,time:'1:30 م',status:'ready',date:'today'},
+    {id:2,customer:'أم محمد',phone:'0598333444',product:'كفتة',qty:1,time:'2:00 م',status:'preparing',date:'today'},
+  ],
+  expenses:[
+    {id:1,desc:'كهرباء مولد',cat:'كهرباء',amount:32,type:'instant',date:'today'},
+    {id:2,desc:'إيجار المحل',cat:'إيجار',amount:14400,type:'scheduled',months:[1,2,3,4,5,6,7,8,9,10,11,12],date:'01/01/2027'},
+  ],
+  sales:[],
+  statements:{},
+  // المشتريات: فواتير (تشمل رصيد أول المدة، شراء، تسوية)
+  purchases:[
+    {id:101,type:'opening_balance',supplierId:null,invoiceNo:null,
+     items:[{productId:1,qty:20,cost:35},{productId:4,qty:30,cost:18}],
+     total:1240,paid:0,discount:0,remaining:0,status:'opening_balance',
+     date:'2026-12-26',notes:'رصيد أول المدة',
+     createdAt:'2026-12-26T10:00:00'},
+    {id:102,type:'purchase',supplierId:1,invoiceNo:'INV-2026-001',
+     items:[{productId:1,qty:10,cost:38},{productId:4,qty:15,cost:18}],
+     total:650,paid:500,discount:0,remaining:150,status:'debt',
+     date:'2026-12-25',notes:'',createdAt:'2026-12-25T09:00:00'},
+    {id:103,type:'purchase',supplierId:1,invoiceNo:'INV-2026-002',
+     items:[{productId:3,qty:10,cost:42}],
+     total:420,paid:420,discount:0,remaining:0,status:'paid',
+     date:'2026-12-20',notes:'',createdAt:'2026-12-20T09:00:00'},
+  ],
+  supplierPayments:[
+    {id:201,supplierId:1,purchaseId:103,amount:420,discount:0,date:'2026-12-20',notes:'سداد كامل'},
+  ],
+  // إعدادات رصيد أول المدة
+  openingBalanceFirstDate:'2026-12-26', // أول يوم سُجّل فيه رصيد أول المدة
+};
+
+/* ================= HELPERS ================= */
+const DAYS_OPENING_BALANCE=7;
+function getOpeningBalanceDeadline(){
+  if(!state.openingBalanceFirstDate) return null;
+  const d=new Date(state.openingBalanceFirstDate);
+  d.setDate(d.getDate()+DAYS_OPENING_BALANCE);
+  return d;
+}
+function daysLeftOpeningBalance(){
+  const dl=getOpeningBalanceDeadline();
+  if(!dl) return null;
+  const diff=Math.ceil((dl-new Date())/86400000);
+  return diff;
+}
+function canAddOpeningBalance(){
+  const dl=getOpeningBalanceDeadline();
+  if(!dl) return true;
+  return new Date()<=dl;
+}
+
+/* ================= NAV ================= */
+function go(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('page-'+page);
+  if(el) el.classList.add('active');
+  document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===page));
+  window.scrollTo(0,0);
+  if(page==='home') renderHome();
+  if(page==='sell') renderSell();
+  if(page==='ledger') renderLedger();
+  if(page==='orders') renderOrders();
+  if(page==='stock') renderStock();
+  if(page==='purchases') renderPurchases();
+  if(page==='expenses') renderExpenses();
+  if(page==='reports') renderReport('sales');
+  if(page==='settings') renderSettings();
+}
+document.querySelectorAll('[data-nav]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const t=b.dataset.nav;
+    if(t==='more'){openMoreModal();return;}
+    go(t);
+  });
+});
+
+/* ================= TOAST ================= */
+function toast(msg,type='success'){
+  const c=document.getElementById('toastContainer');
+  const d=document.createElement('div');
+  d.className='toast-lahmeh'+(type==='error'?' error':type==='warn'?' warn':'');
+  d.textContent=msg;
+  c.appendChild(d);
+  setTimeout(()=>{d.style.opacity='0';d.style.transition='opacity .3s';setTimeout(()=>d.remove(),300)},2500);
+}
+
+/* ================= HOME ================= */
+function renderHome(){
+  const todaySales=state.sales.reduce((s,x)=>s+x.total,0);
+  const customerDebt=state.customers.reduce((s,c)=>s+c.debt,0);
+  const supplierDebt=state.suppliers.reduce((s,c)=>s+c.balance,0);
+  const todayExp=state.expenses.filter(e=>e.type==='instant').reduce((s,e)=>s+e.amount,0);
+  document.getElementById('homeSales').innerHTML=todaySales+' <small>ش</small>';
+  document.getElementById('homeDebts').innerHTML=customerDebt+' <small>ش</small>';
+  document.getElementById('homeSupplierDebts').innerHTML=supplierDebt+' <small>ش</small>';
+  document.getElementById('homeExpenses').innerHTML=todayExp+' <small>ش</small>';
+  // opening balance banner
+  const ob=document.getElementById('openingBalanceHome');
+  if(canAddOpeningBalance()){
+    const days=daysLeftOpeningBalance();
+    ob.style.display='block';
+    ob.innerHTML=`<div style="display:flex;align-items:center;gap:10px">
+      <i class="bi bi-hourglass-split" style="font-size:22px;color:var(--amber)"></i>
+      <div style="flex:1">
+        <div style="font-weight:700;font-size:14px">رصيد أول المدة متاح</div>
+        <div class="card-sub">${days?`متبقٍ ${days} أيام لإدخال البضاعة الموجودة قبل استخدام النظام`:'آخر يوم اليوم'}</div>
+      </div>
+      <button class="btn-lahmeh sm amber" onclick="openOpeningBalance()">إدخال</button>
+    </div>`;
+  } else ob.style.display='none';
+  const todayOrders=state.orders.filter(o=>o.date==='today');
+  document.getElementById('homeOrders').innerHTML=todayOrders.length?todayOrders.map(o=>`
+    <div class="list-item">
+      <div class="avatar">👤</div>
+      <div class="info"><div class="name">${o.customer}</div><div class="sub">${o.qty} كغ ${o.product} · ⏰ ${o.time}</div></div>
+      <span class="badge-lahmeh ${o.status==='ready'?'green':o.status==='preparing'?'amber':'blue'}">${o.status==='ready'?'جاهز':o.status==='preparing'?'قيد التحضير':'تم التسليم'}</span>
+    </div>`).join(''):`<div class="empty"><i class="bi bi-inbox"></i><p>لا طلبات اليوم</p></div>`;
+}
+
+/* ================= SELL ================= */
+let sellProduct=null, sellPay='cash', sellCat='all', discountType='amount';
+function renderSell(){
+  document.getElementById('sellCategoryTabs').innerHTML=
+    `<button class="${sellCat==='all'?'active':''}" onclick="pickCat('all')">الكل</button>`+
+    CATEGORIES.map(c=>`<button class="${sellCat===c.id?'active':''}" onclick="pickCat('${c.id}')">${c.name}</button>`).join('');
+  renderSellProducts();
+  document.getElementById('sellCustomer').innerHTML=state.customers.map(c=>
+    `<option value="${c.id}">${c.name} ${c.debt>0?'— '+c.debt+' ش':''}</option>`).join('');
+  document.getElementById('payCash').classList.toggle('selected',sellPay==='cash');
+  document.getElementById('payDebt').classList.toggle('selected',sellPay==='debt');
+  document.getElementById('payBank').classList.toggle('selected',sellPay==='bank');
+  document.getElementById('debtCustomerWrap').style.display=sellPay==='debt'?'block':'none';
+  document.getElementById('bankWrap').style.display=sellPay==='bank'?'block':'none';
+  updateSellTotal();
+}
+function renderSellProducts(){
+  const q=(document.getElementById('sellSearch').value||'').trim();
+  const list=state.products.filter(p=>(sellCat==='all'||p.cat===sellCat)&&p.name.includes(q));
+  document.getElementById('sellProducts').innerHTML=list.length?list.map(p=>{
+    const cat=CATEGORIES.find(c=>c.id===p.cat);
+    return `<button class="product-btn ${sellProduct===p.id?'selected':''}" onclick="pickProduct(${p.id})">
+      <span class="cat-dot" style="background:${cat?.color||'#ccc'}"></span>
+      ${p.name}<small>${p.price} ش/كغ · ${p.qty} كغ</small>
+    </button>`;}).join(''):
+    `<div class="empty" style="grid-column:1/-1"><i class="bi bi-search"></i><p>لا نتائج</p></div>`;
+}
+function pickCat(id){sellCat=id;renderSell();}
+function pickProduct(id){sellProduct=id;renderSell();}
+function setPay(p){sellPay=p;renderSell();}
+function pad(v){const i=document.getElementById('sellWeight');i.value=(i.value||'')+v;updateSellTotal();}
+function padBack(){const i=document.getElementById('sellWeight');i.value=(i.value||'').slice(0,-1);updateSellTotal();}
+function setDiscountType(t){
+  discountType=t;
+  document.getElementById('discTypeAmount').classList.toggle('active',t==='amount');
+  document.getElementById('discTypePercent').classList.toggle('active',t==='percent');
+  updateSellTotal();
+}
+function updateSellTotal(){
+  const p=state.products.find(x=>x.id===sellProduct);
+  const w=parseFloat(document.getElementById('sellWeight').value)||0;
+  const base=p?p.price*w:0;
+  const dv=parseFloat(document.getElementById('discountValue').value)||0;
+  const disc=discountType==='amount'?dv:base*dv/100;
+  const total=Math.max(0,Math.round(base-disc));
+  document.getElementById('sellPrice').textContent=p?p.price:'—';
+  document.getElementById('sellTotal').textContent=total;
+  const prev=document.getElementById('discountPreview');
+  if(disc>0&&base>0){
+    prev.style.display='block';
+    prev.innerHTML=`الخصم: <strong>${Math.round(disc)} ش</strong> — الإجمالي بعد الخصم: <strong>${total} ش</strong>`;
+  } else prev.style.display='none';
+}
+function confirmSale(){
+  const p=state.products.find(x=>x.id===sellProduct);
+  const w=parseFloat(document.getElementById('sellWeight').value)||0;
+  if(!p){toast('اختر الصنف','error');return;}
+  if(w<=0){toast('أدخل الوزن','error');return;}
+  const base=p.price*w;
+  const dv=parseFloat(document.getElementById('discountValue').value)||0;
+  const disc=discountType==='amount'?dv:base*dv/100;
+  const total=Math.max(0,Math.round(base-disc));
+  const sale={id:Date.now(),product:p.name,productId:p.id,qty:w,total,discount:Math.round(disc),pay:sellPay,date:new Date()};
+  if(sellPay==='debt'){
+    const cid=+document.getElementById('sellCustomer').value;
+    const c=state.customers.find(x=>x.id===cid);
+    if(!c){toast('اختر الزبون','error');return;}
+    c.debt+=total;
+    sale.customer=c.name;
+    addStatement(cid,{type:'debt',desc:`${p.name} ${w} كغ`,amount:total,date:new Date()});
+  } else if(sellPay==='bank'){
+    sale.bankNote=document.getElementById('bankNote').value.trim();
+  }
+  state.sales.push(sale);
+  p.qty=Math.max(0,p.qty-w);
+  toast(`تم البيع: ${total} ش`+(disc>0?` (خصم ${Math.round(disc)} ش)`:''));
+  sellProduct=null;sellPay='cash';sellCat='all';
+  document.getElementById('sellWeight').value='';
+  document.getElementById('discountValue').value='';
+  document.getElementById('bankNote').value='';
+  document.getElementById('sellSearch').value='';
+  renderSell();
+}
+
+/* ================= STATEMENT ================= */
+function addStatement(customerId,entry){
+  if(!state.statements[customerId]) state.statements[customerId]=[];
+  state.statements[customerId].push(entry);
+}
+function openStatement(customerId){
+  const c=state.customers.find(x=>x.id===customerId);
+  const list=state.statements[customerId]||[];
+  const debtTotal=list.filter(x=>x.type==='debt').reduce((s,x)=>s+x.amount,0);
+  const payTotal=list.filter(x=>x.type==='payment').reduce((s,x)=>s+x.amount,0);
+  openModal(`<h3>كشف حساب — ${c.name}</h3>
+    <div class="alert-lahmeh ${c.debt>0?'warning':'success'}">الرصيد الحالي: <strong>${c.debt} شيكل</strong> ${c.debt>0?'(دين)':'(مسدد)'}</div>
+    <div style="max-height:300px;overflow-y:auto;margin-bottom:12px">
+      ${list.length?list.slice().reverse().map(x=>`
+        <div class="statement-row">
+          <div class="desc">${x.desc}<br><small style="color:var(--muted)">${x.date.toLocaleDateString('ar-EG')}</small></div>
+          <div class="amt ${x.type==='debt'?'red':'green'}">${x.type==='debt'?'+':'-'}${x.amount} ش</div>
+        </div>`).join(''):'<div class="empty"><p>لا حركات</p></div>'}
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:12px">
+      <span>إجمالي الدين: <strong style="color:var(--red)">${debtTotal} ش</strong></span>
+      <span>إجمالي السداد: <strong style="color:var(--green)">${payTotal} ش</strong></span>
+    </div>
+    ${c.debt>0?`<button class="btn-lahmeh green" onclick="closeModal();openPayModal(${customerId})">سداد</button>`:''}
+    <button class="btn-lahmeh ghost" style="margin-top:8px" onclick="closeModal()">إغلاق</button>`);
+}
+
+/* ================= LEDGER ================= */
+function ledgerTab(t,btn){
+  document.querySelectorAll('#page-ledger .tabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('ledgerCustomers').style.display=t==='customers'?'block':'none';
+  document.getElementById('ledgerSuppliers').style.display=t==='suppliers'?'block':'none';
+}
+function renderLedger(){
+  const totalDebt=state.customers.reduce((s,c)=>s+c.debt,0);
+  document.getElementById('totalDebts').textContent=totalDebt+' شيكل';
+  document.getElementById('customersList').innerHTML=state.customers.length?
+    state.customers.map(c=>`
+      <div class="list-item" onclick="openStatement(${c.id})" style="cursor:pointer">
+        <div class="avatar">👤</div>
+        <div class="info"><div class="name">${c.name}</div><div class="sub">📞 ${c.phone}</div></div>
+        <div style="text-align:left">
+          <div class="amount ${c.debt>0?'red':'green'}">${c.debt} ش</div>
+          ${c.debt>0?`<button class="btn-lahmeh sm green" onclick="event.stopPropagation();openPayModal(${c.id})">سداد</button>`:''}
+        </div>
+      </div>`).join(''):`<div class="empty"><i class="bi bi-people"></i><p>لا زبائن</p></div>`;
+  const totalSupDebt=state.suppliers.reduce((s,c)=>s+c.balance,0);
+  document.getElementById('totalSupplierDebts').textContent=totalSupDebt+' شيكل';
+  document.getElementById('suppliersList').innerHTML=state.suppliers.length?
+    state.suppliers.map(s=>`
+      <div class="list-item" onclick="openSupplierStatement(${s.id})" style="cursor:pointer">
+        <div class="avatar">🏭</div>
+        <div class="info"><div class="name">${s.name}</div><div class="sub">📞 ${s.phone}</div></div>
+        <div style="text-align:left">
+          <div class="amount ${s.balance>0?'red':'green'}">${s.balance>0?'علينا: ':'لنا: '}${Math.abs(s.balance)} ش</div>
+          ${s.balance>0?`<button class="btn-lahmeh sm green" onclick="event.stopPropagation();openSupplierPayModal(${s.id})">سداد</button>`:''}
+        </div>
+      </div>`).join(''):`<div class="empty"><i class="bi bi-people"></i><p>لا موردين</p></div>`;
+}
+
+/* ================= SUPPLIER STATEMENT ================= */
+function openSupplierStatement(supplierId){
+  const s=state.suppliers.find(x=>x.id===supplierId);
+  const purchases=state.purchases.filter(p=>p.supplierId===supplierId);
+  const payments=state.supplierPayments.filter(p=>p.supplierId===supplierId);
+  const totalPurchases=purchases.reduce((sum,p)=>sum+p.total,0);
+  const totalPaid=purchases.reduce((sum,p)=>sum+p.paid,0)+payments.reduce((sum,p)=>sum+p.amount,0);
+  const totalDiscount=purchases.reduce((sum,p)=>sum+p.discount,0)+payments.reduce((sum,p)=>sum+p.discount,0);
+  // حركات موحدة (فواتير + سداد)
+  const movements=[
+    ...purchases.map(p=>({kind:'purchase',date:p.date,obj:p})),
+    ...payments.map(p=>({kind:'payment',date:p.date,obj:p})),
+  ].sort((a,b)=>new Date(b.date)-new Date(a.date));
+  openModal(`<h3>كشف حساب — ${s.name}</h3>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px">
+      <div class="stat-card"><div class="label">المشتريات</div><div class="value" style="font-size:16px">${totalPurchases}</div></div>
+      <div class="stat-card green"><div class="label">المدفوع</div><div class="value" style="font-size:16px">${totalPaid}</div></div>
+      <div class="stat-card amber"><div class="label">الخصومات</div><div class="value" style="font-size:16px">${totalDiscount}</div></div>
+    </div>
+    <div class="alert-lahmeh ${s.balance>0?'warning':'success'}">الرصيد الحالي: <strong>${s.balance} شيكل</strong> ${s.balance>0?'(علينا)':'(مسدد)'}</div>
+    <div style="max-height:300px;overflow-y:auto;margin-bottom:12px">
+      ${movements.length?movements.map(m=>{
+        if(m.kind==='purchase'){
+          const p=m.obj;
+          const statusLabel=p.status==='paid'?'مسددة':p.status==='debt'?'دين':p.status==='discount'?'مسددة بخصم':p.status==='pending'?'معلّق':'رصيد أول المدة';
+          const statusClass=p.status==='paid'?'green':p.status==='debt'?'red':p.status==='discount'?'purple':p.status==='pending'?'amber':'gray';
+          return `<div style="padding:10px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px">
+            <div style="display:flex;justify-content:space-between;align-items:start">
+              <div><div style="font-weight:700;font-size:13px">فاتورة ${p.invoiceNo||'#'+p.id}</div>
+              <div class="card-sub">${p.date} · ${p.items.length} صنف</div></div>
+              <span class="badge-lahmeh ${statusClass}">${statusLabel}</span>
+            </div>
+            <div style="margin-top:6px;font-size:12px">
+              الإجمالي: <strong>${p.total} ش</strong> · مدفوع: <strong>${p.paid} ش</strong>
+              ${p.discount>0?` · خصم: <strong>${p.discount} ش</strong>`:''}
+              ${p.remaining>0?` · متبقي: <strong style="color:var(--red)">${p.remaining} ش</strong>`:''}
+            </div>
+          </div>`;
+        } else {
+          const pay=m.obj;
+          return `<div style="padding:10px;border:1px solid var(--green-light);background:var(--green-light);border-radius:10px;margin-bottom:8px">
+            <div style="font-weight:700;font-size:13px;color:#1E8449">سداد</div>
+            <div style="margin-top:4px;font-size:12px">
+              المدفوع: <strong>${pay.amount} ش</strong>${pay.discount>0?` · خصم: <strong>${pay.discount} ش</strong>`:''} · ${pay.date}
+            </div>
+          </div>`;
+        }
+      }).join(''):'<div class="empty"><p>لا حركات</p></div>'}
+    </div>
+    ${s.balance>0?`<button class="btn-lahmeh green" onclick="closeModal();openSupplierPayModal(${supplierId})">سداد جديد</button>`:''}
+    <button class="btn-lahmeh ghost" style="margin-top:8px" onclick="closeModal()">إغلاق</button>`);
+}
+
+/* ================= ORDERS ================= */
+let orderFilter='today';
+function orderTab(t,btn){
+  orderFilter=t;
+  document.querySelectorAll('#page-orders .tabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderOrders();
+}
+function renderOrders(){
+  const list=orderFilter==='today'?state.orders.filter(o=>o.date==='today'):state.orders;
+  document.getElementById('ordersList').innerHTML=list.length?list.map(o=>`
+    <div class="card-lahmeh">
+      <div style="display:flex;justify-content:space-between;align-items:start">
+        <div><div style="font-weight:700">${o.customer}</div>
+        <div class="card-sub">${o.qty} كغ ${o.product} · ⏰ ${o.time}</div></div>
+        <span class="badge-lahmeh ${o.status==='ready'?'green':o.status==='preparing'?'amber':'blue'}">${o.status==='ready'?'جاهز':o.status==='preparing'?'قيد التحضير':'تم التسليم'}</span>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        ${o.status!=='delivered'?`<button class="btn-lahmeh sm green" onclick="advanceOrder(${o.id})">${o.status==='preparing'?'تم التحضير':'تم التسليم'}</button>`:''}
+        <button class="btn-lahmeh sm ghost" onclick="toast('إشعار واتساب (تجريبي)')">واتساب</button>
+      </div>
+    </div>`).join(''):`<div class="empty"><i class="bi bi-box-seam"></i><p>لا طلبات</p></div>`;
+}
+function advanceOrder(id){
+  const o=state.orders.find(x=>x.id===id);
+  if(!o)return;
+  if(o.status==='preparing'){o.status='ready';toast('تم التحضير');}
+  else if(o.status==='ready'){o.status='delivered';toast('تم التسليم');}
+  renderOrders();renderHome();
+}
+
+/* ================= STOCK ================= */
+function renderStock(q=''){
+  // banner رصيد أول المدة
+  const banner=document.getElementById('openingBalanceBanner');
+  const btn=document.getElementById('openingBalanceBtn');
+  if(canAddOpeningBalance()){
+    const days=daysLeftOpeningBalance();
+    banner.innerHTML=`<div class="alert-lahmeh warning" style="display:flex;align-items:center;gap:8px">
+      <i class="bi bi-hourglass-split"></i>
+      <span>رصيد أول المدة متاح ${days?`لمدة ${days} أيام`:'لليوم الأخير'} — أضف البضاعة الموجودة في المحل</span>
+    </div>`;
+    btn.disabled=false;btn.style.opacity=1;
+  } else {
+    banner.innerHTML=`<div class="alert-lahmeh danger" style="display:flex;align-items:center;gap:8px">
+      <i class="bi bi-lock"></i><span>انتهت فترة رصيد أول المدة. استخدم "شراء جديد" للبضاعة الجديدة.</span>
+    </div>`;
+    btn.disabled=true;btn.style.opacity=0.5;
+  }
+  const list=state.products.filter(p=>p.name.includes(q));
+  document.getElementById('stockList').innerHTML=list.length?list.map(p=>{
+    const cat=CATEGORIES.find(c=>c.id===p.cat);
+    return `<div class="card-lahmeh">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-weight:700"><span class="cat-dot" style="background:${cat?.color||'#ccc'}"></span> ${p.name}</div>
+          <div class="card-sub">${cat?.name||''} · تكلفة: ${p.avgCost} ش/كغ · بيع: ${p.price} ش/كغ</div>
+        </div>
+        <div style="text-align:left">
+          <div style="font-size:18px;font-weight:800;${p.qty<5?'color:var(--red)':''}">${p.qty} <small>كغ</small></div>
+          ${p.qty<5?'<span class="badge-lahmeh red">منخفض</span>':''}
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:8px">
+        <button class="btn-lahmeh sm ghost" onclick="openAdjustmentModal(${p.id})"><i class="bi bi-sliders"></i> تسوية</button>
+        <button class="btn-lahmeh sm ghost" onclick="openProductModal(${p.id})"><i class="bi bi-pencil"></i> تعديل</button>
+      </div>
+    </div>`;}).join(''):
+    `<div class="empty"><i class="bi bi-archive"></i><p>لا أصناف</p></div>`;
+}
+
+/* ================= OPENING BALANCE ================= */
+function openOpeningBalance(){
+  if(!canAddOpeningBalance()){toast('انتهت فترة رصيد أول المدة','error');return;}
+  openModal(`<h3>رصيد أول المدة</h3>
+    <div class="alert-lahmeh warning">
+      <strong>ملاحظة:</strong> هذه البضاعة الموجودة في المحل قبل استخدام النظام.
+      <br>لا تُسجَّل كمشتريات ولا تؤثر على ديون الموردين.
+    </div>
+    <div id="obItems"></div>
+    <button class="btn-lahmeh sm ghost" onclick="addOBItem()" style="margin-bottom:10px">
+      <i class="bi bi-plus-lg"></i> إضافة صنف
+    </button>
+    <div class="alert-lahmeh info" style="display:flex;justify-content:space-between">
+      <span>القيمة الإجمالية</span><strong id="obTotal">0 ش</strong>
+    </div>
+    <button class="btn-lahmeh" onclick="saveOpeningBalance()">حفظ رصيد أول المدة</button>
+    <button class="btn-lahmeh ghost" style="margin-top:8px" onclick="closeModal()">إلغاء</button>`);
+  window._obItems=[];
+  addOBItem();
+}
+function addOBItem(){
+  window._obItems.push({productId:'',qty:'',cost:''});
+  renderOBItems();
+}
+function removeOBItem(idx){
+  window._obItems.splice(idx,1);
+  renderOBItems();
+}
+function renderOBItems(){
+  const wrap=document.getElementById('obItems');
+  wrap.innerHTML=window._obItems.map((it,i)=>`
+    <div class="invoice-item">
+      <select class="form-control-lahmeh" onchange="updateOBItem(${i},'productId',this.value)">
+        <option value="">اختر الصنف...</option>
+        ${state.products.map(p=>`<option value="${p.id}" ${it.productId==p.id?'selected':''}>${p.name}</option>`).join('')}
+      </select>
+      <input type="number" class="form-control-lahmeh" placeholder="كغ" value="${it.qty}"
+             oninput="updateOBItem(${i},'qty',this.value)" step="0.1">
+      <input type="number" class="form-control-lahmeh" placeholder="تكلفة" value="${it.cost}"
+             oninput="updateOBItem(${i},'cost',this.value)" step="0.5">
+      <button class="remove-btn" onclick="removeOBItem(${i})"><i class="bi bi-x-lg"></i></button>
+    </div>`).join('');
+  updateOBTotal();
+}
+function updateOBItem(idx,field,val){
+  window._obItems[idx][field]=val;
+  if(field==='productId'){
+    const p=state.products.find(x=>x.id==val);
+    if(p && !window._obItems[idx].cost) window._obItems[idx].cost=p.avgCost;
+    renderOBItems();
+  } else updateOBTotal();
+}
+function updateOBTotal(){
+  const total=window._obItems.reduce((s,it)=>{
+    const p=state.products.find(x=>x.id==it.productId);
+    return s+(p?parseFloat(it.qty||0)*parseFloat(it.cost||p.avgCost):0);
+  },0);
+  const el=document.getElementById('obTotal');
+  if(el) el.textContent=Math.round(total)+' ش';
+}
+function saveOpeningBalance(){
+  const items=window._obItems.filter(it=>it.productId&&parseFloat(it.qty)>0);
+  if(!items.length){toast('أضف صنفاً واحداً على الأقل','error');return;}
+  const total=items.reduce((s,it)=>{
+    const p=state.products.find(x=>x.id==it.productId);
+    return s+parseFloat(it.qty)*parseFloat(it.cost||p.avgCost);
+  },0);
+  // تسجيل الفاتورة
+  const purchase={
+    id:Date.now(),type:'opening_balance',supplierId:null,invoiceNo:null,
+    items:items.map(it=>({productId:+it.productId,qty:+it.qty,cost:+(it.cost||state.products.find(x=>x.id==it.productId).avgCost)})),
+    total:Math.round(total),paid:0,discount:0,remaining:0,status:'opening_balance',
+    date:new Date().toISOString().slice(0,10),notes:'رصيد أول المدة',
+    createdAt:new Date().toISOString(),
+  };
+  state.purchases.push(purchase);
+  // تحديث المخزون + متوسط التكلفة
+  items.forEach(it=>{
+    const p=state.products.find(x=>x.id==it.productId);
+    const q=+it.qty;const c=+(it.cost||p.avgCost);
+    const newAvg=((p.qty*p.avgCost)+(q*c))/(p.qty+q);
+    p.avgCost=+newAvg.toFixed(2);
+    p.qty+=q;
+  });
+  // أول يوم لرصيد أول المدة
+  if(!state.openingBalanceFirstDate) state.openingBalanceFirstDate=new Date().toISOString().slice(0,10);
+  closeModal();toast('تم حفظ رصيد أول المدة');renderStock();renderHome();
+}
+
+/* ================= PURCHASE INVOICE ================= */
+function openPurchaseModal(){
+  openModal(`<h3>فاتورة شراء جديدة</h3>
+    <label class="form-label-lahmeh">المورد</label>
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <select class="form-control-lahmeh" id="pSupplier" style="flex:1">
+        <option value="">اختر المورد...</option>
+        ${state.suppliers.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')}
+      </select>
+      <button class="btn-lahmeh sm ghost" onclick="openSupplierModal(true)">+ جديد</button>
+    </div>
+    <label class="form-label-lahmeh">رقم الفاتورة (اختياري)</label>
+    <input class="form-control-lahmeh" id="pInvoiceNo" placeholder="INV-2026-003">
+    <label class="form-label-lahmeh" style="margin-top:10px">التاريخ</label>
+    <input type="date" class="form-control-lahmeh" id="pDate" value="${new Date().toISOString().slice(0,10)}">
+    <label class="form-label-lahmeh" style="margin-top:10px">الأصناف</label>
+    <div id="pItems"></div>
+    <button class="btn-lahmeh sm ghost" onclick="addPItem()" style="margin-bottom:10px">
+      <i class="bi bi-plus-lg"></i> إضافة صنف
+    </button>
+    <div class="alert-lahmeh info" style="display:flex;justify-content:space-between">
+      <span>الإجمالي</span><strong id="pTotal">0 ش</strong>
+    </div>
+    <label class="form-label-lahmeh">المدفوع الآن</label>
+    <input type="number" class="form-control-lahmeh" id="pPaid" placeholder="0" oninput="updatePurchasePaidPreview()">
+    <button class="btn-lahmeh sm ghost" style="margin-top:6px" onclick="fillPurchasePaid()">المبلغ كامل</button>
+    <div id="pRemainingPreview" style="margin-top:10px"></div>
+    <div id="pRemainingOptions" style="margin-top:10px;display:none">
+      <div class="form-label-lahmeh">ماذا نفعل بالمتبقي؟</div>
+      <div class="radio-option" onclick="selectRemaining('debt')" id="roDebt">
+        <input type="radio" name="remAction" value="debt">
+        <div class="radio-text"><div class="radio-title">دين للمورد</div><div class="radio-desc">يُضاف إلى رصيد المورد</div></div>
+      </div>
+      <div class="radio-option" onclick="selectRemaining('discount')" id="roDiscount">
+        <input type="radio" name="remAction" value="discount">
+        <div class="radio-text"><div class="radio-title">خصم من المورد</div><div class="radio-desc">الفاتورة مسددة، لا دين</div></div>
+      </div>
+      <div class="radio-option" onclick="selectRemaining('pending')" id="roPending">
+        <input type="radio" name="remAction" value="pending">
+        <div class="radio-text"><div class="radio-title">لم يُدفع بعد</div><div class="radio-desc">معلّق (بدون دين رسمي)</div></div>
+      </div>
+    </div>
+    <button class="btn-lahmeh" style="margin-top:12px" onclick="savePurchase()">حفظ الفاتورة</button>
+    <button class="btn-lahmeh ghost" style="margin-top:8px" onclick="closeModal()">إلغاء</button>`);
+  window._pItems=[];
+  window._remAction=null;
+  addPItem();
+}
+function addPItem(){
+  window._pItems.push({productId:'',qty:'',cost:''});
+  renderPItems();
+}
+function removePItem(idx){
+  window._pItems.splice(idx,1);
+  renderPItems();
+}
+function renderPItems(){
+  const wrap=document.getElementById('pItems');
+  wrap.innerHTML=window._pItems.map((it,i)=>`
+    <div class="invoice-item">
+      <select class="form-control-lahmeh" onchange="updatePItem(${i},'productId',this.value)">
+        <option value="">اختر الصنف...</option>
+        ${state.products.map(p=>`<option value="${p.id}" ${it.productId==p.id?'selected':''}>${p.name}</option>`).join('')}
+      </select>
+      <input type="number" class="form-control-lahmeh" placeholder="كغ" value="${it.qty}"
+             oninput="updatePItem(${i},'qty',this.value)" step="0.1">
+      <input type="number" class="form-control-lahmeh" placeholder="تكلفة" value="${it.cost}"
+             oninput="updatePItem(${i},'cost',this.value)" step="0.5">
+      <button class="remove-btn" onclick="removePItem(${i})"><i class="bi bi-x-lg"></i></button>
+    </div>`).join('');
+  updatePurchaseTotal();
+}
+function updatePItem(idx,field,val){
+  window._pItems[idx][field]=val;
+  if(field==='productId'){
+    const p=state.products.find(x=>x.id==val);
+    if(p && !window._pItems[idx].cost) window._pItems[idx].cost=p.avgCost;
+    renderPItems();
+  } else updatePurchaseTotal();
+}
+function updatePurchaseTotal(){
+  const total=window._pItems.reduce((s,it)=>{
+    const q=parseFloat(it.qty||0);const c=parseFloat(it.cost||0);
+    return s+(q*c);
+  },0);
+  document.getElementById('pTotal').textContent=Math.round(total)+' ش';
+  updatePurchasePaidPreview();
+}
+function fillPurchasePaid(){
+  const total=window._pItems.reduce((s,it)=>s+((parseFloat(it.qty)||0)*(parseFloat(it.cost)||0)),0);
+  document.getElementById('pPaid').value=Math.round(total);
+  updatePurchasePaidPreview();
+}
+function updatePurchasePaidPreview(){
+  const total=window._pItems.reduce((s,it)=>s+((parseFloat(it.qty)||0)*(parseFloat(it.cost)||0)),0);
+  const paid=parseFloat(document.getElementById('pPaid').value)||0;
+  const rem=Math.max(0,Math.round(total-paid));
+  const preview=document.getElementById('pRemainingPreview');
+  const options=document.getElementById('pRemainingOptions');
+  if(rem>0){
+    preview.innerHTML=`<div class="alert-lahmeh warning">المتبقي: <strong>${rem} شيكل</strong></div>`;
+    options.style.display='block';
+  } else {
+    preview.innerHTML=`<div class="alert-lahmeh success">الفاتورة مسددة بالكامل ✓</div>`;
+    options.style.display='none';
+    window._remAction=null;
+    document.querySelectorAll('.radio-option').forEach(el=>el.classList.remove('selected'));
+  }
+}
+function selectRemaining(action){
+  window._remAction=action;
+  document.querySelectorAll('.radio-option').forEach(el=>el.classList.remove('selected'));
+  const id=action==='debt'?'roDebt':action==='discount'?'roDiscount':'roPending';
+  document.getElementById(id).classList.add('selected');
+  document.getElementById(id).querySelector('input').checked=true;
+}
+function savePurchase(){
+  const supplierId=+document.getElementById('pSupplier').value;
+  if(!supplierId){toast('اختر المورد','error');return;}
+  const items=window._pItems.filter(it=>it.productId&&parseFloat(it.qty)>0&&parseFloat(it.cost)>0);
+  if(!items.length){toast('أضف صنفاً واحداً على الأقل','error');return;}
+  const total=Math.round(items.reduce((s,it)=>s+(parseFloat(it.qty)*parseFloat(it.cost)),0));
+  const paid=parseFloat(document.getElementById('pPaid').value)||0;
+  const rem=Math.max(0,total-paid);
+  let status, disc, remLeft, debtToSupplier;
+  if(rem===0){status='paid';disc=0;remLeft=0;debtToSupplier=0;}
+  else if(window._remAction==='debt'){status='debt';disc=0;remLeft=rem;debtToSupplier=rem;}
+  else if(window._remAction==='discount'){status='discount';disc=rem;remLeft=0;debtToSupplier=0;}
+  else if(window._remAction==='pending'){status='pending';disc=0;remLeft=rem;debtToSupplier=0;}
+  else {toast('اختر ماذا نفعل بالمتبقي','error');return;}
+  // إنشاء الفاتورة
+  const purchase={
+    id:Date.now(),type:'purchase',supplierId:supplierId,
+    invoiceNo:document.getElementById('pInvoiceNo').value.trim()||null,
+    items:items.map(it=>({productId:+it.productId,qty:+it.qty,cost:+it.cost})),
+    total,paid,discount:disc,remaining:remLeft,status,
+    date:document.getElementById('pDate').value,notes:'',
+    createdAt:new Date().toISOString(),
+  };
+  state.purchases.push(purchase);
+  // تحديث المخزون + متوسط التكلفة
+  items.forEach(it=>{
+    const p=state.products.find(x=>x.id==it.productId);
+    const q=+it.qty;const c=+it.cost;
+    const newAvg=((p.qty*p.avgCost)+(q*c))/(p.qty+q);
+    p.avgCost=+newAvg.toFixed(2);
+    p.qty+=q;
+  });
+  // دين المورد
+  if(debtToSupplier>0){
+    const s=state.suppliers.find(x=>x.id===supplierId);
+    s.balance+=debtToSupplier;
+  }
+  closeModal();
+  toast(`تم حفظ الفاتورة: ${total} ش`+(debtToSupplier?` — دين المورد +${debtToSupplier}`:'')+(disc?` — خصم ${disc}`:''));
+  renderPurchases();renderStock();renderHome();
+}
+
+/* ================= PURCHASES LIST ================= */
+let purchaseFilter='all';
+function purchaseTab(t,btn){
+  purchaseFilter=t;
+  document.querySelectorAll('#page-purchases .tabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPurchases();
+}
+function renderPurchases(){
+  const list=state.purchases.filter(p=>{
+    if(purchaseFilter==='all') return true;
+    return p.status===purchaseFilter;
+  }).sort((a,b)=>new Date(b.date)-new Date(a.date));
+  document.getElementById('purchasesList').innerHTML=list.length?list.map(p=>{
+    const sup=p.supplierId?state.suppliers.find(s=>s.id===p.supplierId):null;
+    const statusLabel=p.status==='paid'?'مسددة':p.status==='debt'?'دين':p.status==='discount'?'مسددة بخصم':p.status==='pending'?'معلّق':'رصيد أول المدة';
+    const statusClass=p.status==='paid'?'green':p.status==='debt'?'red':p.status==='discount'?'purple':p.status==='pending'?'amber':'gray';
+    return `<div class="card-lahmeh">
+      <div style="display:flex;justify-content:space-between;align-items:start">
+        <div>
+          <div style="font-weight:700;font-size:14px">فاتورة ${p.invoiceNo||'#'+p.id}</div>
+          <div class="card-sub">${sup?sup.name:'رصيد أول المدة'} · ${p.date} · ${p.items.length} صنف</div>
+        </div>
+        <span class="badge-lahmeh ${statusClass}">${statusLabel}</span>
+      </div>
+      <div style="margin-top:6px;font-size:13px">
+        الإجمالي: <strong>${p.total} ش</strong> · مدفوع: <strong>${p.paid} ش</strong>
+        ${p.discount>0?` · خصم: <strong>${p.discount} ش</strong>`:''}
+        ${p.remaining>0?` · متبقي: <strong style="color:var(--red)">${p.remaining} ش</strong>`:''}
+      </div>
+      ${p.supplierId?`<button class="btn-lahmeh sm ghost" style="margin-top:8px" onclick="openSupplierStatement(${p.supplierId})">كشف حساب المورد</button>`:''}
+    </div>`;}).join(''):`<div class="empty"><i class="bi bi-cart-check"></i><p>لا فواتير</p></div>`;
+}
+
+/* ================= SUPPLIER PAYMENT ================= */
+function openSupplierPayModal(supplierId){
+  const s=state.suppliers.find(x=>x.id===supplierId);
+  const openInvoices=state.purchases.filter(p=>p.supplierId===supplierId && p.status==='debt' && p.remaining>0);
+  openModal(`<h3>سداد للمورد — ${s.name}</h3>
+    <div class="alert-lahmeh warning">الرصيد الحالي (علينا): <strong>${s.balance} شيكل</strong></div>
+    <label class="form-label-lahmeh">المبلغ المسدد</label>
+    <input type="number" class="form-control-lahmeh" id="spAmount" placeholder="0" oninput="updateSupplierPayPreview()">
+    <label class="form-label-lahmeh" style="margin-top:10px">خصم من المورد (اختياري)</label>
+    <input type="number" class="form-control-lahmeh" id="spDiscount" placeholder="0" oninput="updateSupplierPayPreview()">
+    <label class="form-label-lahmeh" style="margin-top:10px">الفاتورة المرتبطة (اختياري)</label>
+    <select class="form-control-lahmeh" id="spPurchase">
+      <option value="">بدون تحديد</option>
+      ${openInvoices.map(p=>`<option value="${p.id}">${p.invoiceNo||'#'+p.id} — متبقي ${p.remaining} ش</option>`).join('')}
+    </select>
+    <label class="form-label-lahmeh" style="margin-top:10px">التاريخ</label>
+    <input type="date" class="form-control-lahmeh" id="spDate" value="${new Date().toISOString().slice(0,10)}">
+    <div id="spPreview" style="margin-top:10px"></div>
+    <button class="btn-lahmeh green" style="margin-top:12px" onclick="saveSupplierPay(${supplierId})">تأكيد السداد</button>
+    <button class="btn-lahmeh ghost" style="margin-top:8px" onclick="closeModal()">إلغاء</button>`);
+}
+function updateSupplierPayPreview(){
+  const amt=parseFloat(document.getElementById('spAmount').value)||0;
+  const disc=parseFloat(document.getElementById('spDiscount').value)||0;
+  const total=amt+disc;
+  document.getElementById('spPreview').innerHTML=`<div class="alert-lahmeh info">
+    💡 إجمالي ما يُخصم من الدين: <strong>${total} ش</strong> (المدفوع ${amt} + الخصم ${disc})
+  </div>`;
+}
+function saveSupplierPay(supplierId){
+  const amt=parseFloat(document.getElementById('spAmount').value)||0;
+  const disc=parseFloat(document.getElementById('spDiscount').value)||0;
+  if(amt<=0&&disc<=0){toast('أدخل المبلغ','error');return;}
+  const s=state.suppliers.find(x=>x.id===supplierId);
+  const purchaseId=+document.getElementById('spPurchase').value||null;
+  const total=amt+disc;
+  s.balance=Math.max(0,s.balance-total);
+  const payment={
+    id:Date.now(),supplierId,purchaseId:null,amount:amt,discount:disc,
+    date:document.getElementById('spDate').value,notes:'',
+  };
+  state.supplierPayments.push(payment);
+  // تحديث الفاتورة المرتبطة
+  if(purchaseId){
+    const p=state.purchases.find(x=>x.id===purchaseId);
+    if(p){
+      p.paid+=amt;
+      p.discount+=disc;
+      p.remaining=Math.max(0,p.remaining-total);
+      if(p.remaining===0) p.status='paid';
+    }
+  }
+  closeModal();toast(`تم السداد: ${amt} ش`+(disc?` + خصم ${disc}`:''));
+  renderLedger();renderHome();renderPurchases();
+}
+
+/* ================= ADJUSTMENT ================= */
+function openAdjustmentModal(productId){
+  openModal(`<h3>تسوية جرد</h3>
+    <label class="form-label-lahmeh">الصنف</label>
+    <select class="form-control-lahmeh" id="adjProduct" onchange="onAdjProductChange()">
+      <option value="">اختر الصنف...</option>
+      ${state.products.map(p=>`<option value="${p.id}" ${productId==p.id?'selected':''}>${p.name}</option>`).join('')}
+    </select>
+    <div id="adjCurrentInfo" class="alert-lahmeh info" style="margin-top:10px;display:none"></div>
+    <label class="form-label-lahmeh" style="margin-top:10px">الكمية الفعلية (الجرد)</label>
+    <input type="number" class="form-control-lahmeh" id="adjQty" step="0.1" oninput="previewAdj()">
+    <div id="adjPreview" style="margin-top:8px"></div>
+    <label class="form-label-lahmeh" style="margin-top:10px">السبب</label>
+    <select class="form-control-lahmeh" id="adjReason">
+      <option>هدر تقطيع</option><option>تلف تبريد</option><option>خطأ جرد</option><option>أخرى</option>
+    </select>
+    <label class="form-label-lahmeh" style="margin-top:10px">ملاحظات (اختياري)</label>
+    <input class="form-control-lahmeh" id="adjNotes">
+    <button class="btn-lahmeh" style="margin-top:12px" onclick="saveAdjustment()">حفظ التسوية</button>
+    <button class="btn-lahmeh ghost" style="margin-top:8px" onclick="closeModal()">إلغاء</button>`);
+  if(productId) onAdjProductChange();
+}
+function onAdjProductChange(){
+  const id=+document.getElementById('adjProduct').value;
+  const p=state.products.find(x=>x.id===id);
+  const info=document.getElementById('adjCurrentInfo');
+  if(p){info.style.display='block';info.innerHTML=`الكمية الحالية في النظام: <strong>${p.qty} كغ</strong>`;}
+  else info.style.display='none';
+  previewAdj();
+}
+function previewAdj(){
+  const id=+document.getElementById('adjProduct').value;
+  const p=state.products.find(x=>x.id===id);
+  const q=parseFloat(document.getElementById('adjQty').value)||0;
+  const prev=document.getElementById('adjPreview');
+  if(p&&q){
+    const diff=q-p.qty;
+    prev.innerHTML=`<div class="alert-lahmeh ${diff>0?'success':'warning'}">الفرق: <strong>${diff>0?'+':''}${diff.toFixed(1)} كغ</strong> (${diff>0?'زيادة':'نقص'})</div>`;
+  } else prev.innerHTML='';
+}
+function saveAdjustment(){
+  const id=+document.getElementById('adjProduct').value;
+  const p=state.products.find(x=>x.id===id);
+  const q=parseFloat(document.getElementById('adjQty').value)||0;
+  if(!p){toast('اختر الصنف','error');return;}
+  if(q<0){toast('أدخل الكمية','error');return;}
+  p.qty=q;
+  closeModal();toast('تم تحديث الكمية');renderStock();renderHome();
+}
+
+/* ================= PRODUCT MODAL ================= */
+function openProductModal(id){
+  const p=id?state.products.find(x=>x.id===id):null;
+  openModal(`<h3>${p?'تعديل منتج':'منتج جديد'}</h3>
+    <label class="form-label-lahmeh">اسم المنتج</label>
+    <input class="form-control-lahmeh" id="pName" value="${p?p.name:''}">
+    <label class="form-label-lahmeh" style="margin-top:10px">الفئة</label>
+    <select class="form-control-lahmeh" id="pCat">
+      ${CATEGORIES.map(c=>`<option value="${c.id}" ${p&&p.cat===c.id?'selected':''}>${c.name}</option>`).join('')}
+    </select>
+    <div class="form-grid" style="margin-top:10px">
+      <div><label class="form-label-lahmeh">سعر البيع (ش/كغ)</label>
+      <input type="number" class="form-control-lahmeh" id="pPrice" value="${p?p.price:''}" step="0.5"></div>
+      <div><label class="form-label-lahmeh">سعر التكلفة (ش/كغ)</label>
+      <input type="number" class="form-control-lahmeh" id="pCost" value="${p?p.avgCost:''}" step="0.5"></div>
+      <div class="full"><label class="form-label-lahmeh">الكمية الافتتاحية (كغ)</label>
+      <input type="number" class="form-control-lahmeh" id="pQty" value="${p?p.qty:0}" step="0.1" ${p?'disabled':''}></div>
+    </div>
+    <button class="btn-lahmeh" style="margin-top:12px" onclick="saveProduct(${id||'null'})">حفظ</button>
+    ${p?`<button class="btn-lahmeh danger" style="margin-top:8px" onclick="deleteProduct(${id})">حذف المنتج</button>`:''}
+    <button class="btn-lahmeh ghost" style="margin-top:8px" onclick="closeModal()">إلغاء</button>`);
+}
+function saveProduct(id){
+  const name=document.getElementById('pName').value.trim();
+  const cat=document.getElementById('pCat').value;
+  const price=parseFloat(document.getElementById('pPrice').value)||0;
+  const cost=parseFloat(document.getElementById('pCost').value)||0;
+  const qty=parseFloat(document.getElementById('pQty').value)||0;
+  if(!name||price<=0){toast('أكمل البيانات','error');return;}
+  if(id){
+    const p=state.products.find(x=>x.id===id);
+    p.name=name;p.cat=cat;p.price=price;p.avgCost=cost;
+    toast('تم التعديل');
+  } else {
+    state.products.push({id:Date.now(),name,cat,price,avgCost:cost,qty});
+    toast('تمت إضافة المنتج');
+  }
+  closeModal();renderStock();renderSell();renderSettings();
+}
+function deleteProduct(id){
+  if(!confirm('حذف المنتج؟')) return;
+  state.products=state.products.filter(x=>x.id!==id);
+  closeModal();toast('تم الحذف');renderStock();renderSell();renderSettings();
+}
+
+/* ================= EXPENSES ================= */
+let expenseTabVal='instant';
+function expenseTab(t,btn){
+  expenseTabVal=t;
+  document.querySelectorAll('#page-expenses .tabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderExpenses();
+}
+const MONTH_NAMES=['1','2','3','4','5','6','7','8','9','10','11','12'];
+function renderExpenses(){
+  const inst=state.expenses.filter(e=>e.type==='instant');
+  const sch=state.expenses.filter(e=>e.type==='scheduled');
+  document.getElementById('expToday').textContent=inst.reduce((s,e)=>s+e.amount,0)+' ش';
+  document.getElementById('expMonth').textContent=Math.round(sch.reduce((s,e)=>s+e.amount/e.months.length,0))+' ش';
+  const list=expenseTabVal==='instant'?inst:sch;
+  document.getElementById('expensesList').innerHTML=list.length?list.map(e=>`
+    <div class="card-lahmeh">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div><div style="font-weight:700">${e.desc}</div>
+        <div class="card-sub">${e.cat}${e.type==='scheduled'?` · أشهر: ${e.months.join('، ')}`:''}</div></div>
+        <div class="amount red">${e.type==='scheduled'?Math.round(e.amount/e.months.length)+' ش/شهر':e.amount+' ش'}</div>
+      </div>
+    </div>`).join(''):`<div class="empty"><i class="bi bi-receipt"></i><p>لا مصروفات</p></div>`;
+}
+function openExpenseModal(){
+  openModal(`<h3>مصروف جديد</h3>
+    <label class="form-label-lahmeh">النوع</label>
+    <select class="form-control-lahmeh" id="mEType" onchange="toggleExpenseMonths()">
+      <option value="instant">لحظي (يُدفع مرة واحدة)</option>
+      <option value="scheduled">مجدول (يُوزع على أشهر)</option>
+    </select>
+    <label class="form-label-lahmeh" style="margin-top:10px">الوصف</label>
+    <input class="form-control-lahmeh" id="mEDesc" placeholder="مثال: إيجار المحل">
+    <label class="form-label-lahmeh" style="margin-top:10px">الفئة</label>
+    <select class="form-control-lahmeh" id="mECat">
+      <option>كهرباء</option><option>إيجار</option><option>نقل</option><option>صيانة</option><option>أخرى</option>
+    </select>
+    <label class="form-label-lahmeh" style="margin-top:10px">المبلغ الإجمالي (شيكل)</label>
+    <input type="number" class="form-control-lahmeh" id="mEAmount" placeholder="0" oninput="updateExpensePreview()">
+    <div id="mEMonthsWrap" style="display:none;margin-top:10px">
+      <label class="form-label-lahmeh">اختر الأشهر التي يُوزّع عليها</label>
+      <div class="month-picker" id="monthPicker">
+        ${MONTH_NAMES.map(m=>`<button type="button" data-month="${m}" onclick="toggleMonth(this)">شهر ${m}</button>`).join('')}
+      </div>
+      <div class="alert-lahmeh info" id="monthPreview" style="display:none"></div>
+    </div>
+    <button class="btn-lahmeh" style="margin-top:12px" onclick="saveExpense()">حفظ</button>
+    <button class="btn-lahmeh ghost" style="margin-top:8px" onclick="closeModal()">إلغاء</button>`);
+}
+function toggleExpenseMonths(){
+  const t=document.getElementById('mEType').value;
+  document.getElementById('mEMonthsWrap').style.display=t==='scheduled'?'block':'none';
+  updateExpensePreview();
+}
+function toggleMonth(btn){btn.classList.toggle('active');updateExpensePreview();}
+function updateExpensePreview(){
+  const t=document.getElementById('mEType').value;
+  const amt=parseFloat(document.getElementById('mEAmount').value)||0;
+  const prev=document.getElementById('monthPreview');
+  if(t!=='scheduled'){prev.style.display='none';return;}
+  const months=[...document.querySelectorAll('#monthPicker button.active')].map(b=>+b.dataset.month);
+  if(months.length&&amt>0){prev.style.display='block';
+    prev.innerHTML=`سيُوزّع <strong>${amt} ش</strong> على <strong>${months.length}</strong> شهر → <strong>${Math.round(amt/months.length)} ش/شهر</strong>`;}
+  else prev.style.display='none';
+}
+function saveExpense(){
+  const type=document.getElementById('mEType').value;
+  const desc=document.getElementById('mEDesc').value.trim();
+  const cat=document.getElementById('mECat').value;
+  const amount=parseFloat(document.getElementById('mEAmount').value)||0;
+  if(!desc||amount<=0){toast('أكمل البيانات','error');return;}
+  let months=null;
+  if(type==='scheduled'){
+    months=[...document.querySelectorAll('#monthPicker button.active')].map(b=>+b.dataset.month);
+    if(!months.length){toast('اختر شهراً واحداً على الأقل','error');return;}
+  }
+  state.expenses.push({id:Date.now(),desc,cat,amount,type,months,date:'today'});
+  closeModal();toast('تم الحفظ');renderExpenses();renderHome();
+}
+
+/* ================= REPORTS ================= */
+function reportTab(t,btn){
+  document.querySelectorAll('#page-reports .tabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderReport(t);
+}
+function renderReport(t){
+  const c=document.getElementById('reportContent');
+  if(t==='sales'){
+    const total=state.sales.reduce((s,x)=>s+x.total,0);
+    const cash=state.sales.filter(x=>x.pay==='cash').reduce((s,x)=>s+x.total,0);
+    const debt=state.sales.filter(x=>x.pay==='debt').reduce((s,x)=>s+x.total,0);
+    const bank=state.sales.filter(x=>x.pay==='bank').reduce((s,x)=>s+x.total,0);
+    const disc=state.sales.reduce((s,x)=>s+(x.discount||0),0);
+    c.innerHTML=`
+      <div class="stat-grid">
+        <div class="stat-card green"><div class="label">إجمالي المبيعات</div><div class="value">${total} <small>ش</small></div></div>
+        <div class="stat-card"><div class="label">عمليات</div><div class="value">${state.sales.length}</div></div>
+        <div class="stat-card amber"><div class="label">خصومات</div><div class="value">${disc}</div></div>
+        <div class="stat-card blue"><div class="label">بنكي</div><div class="value">${bank}</div></div>
+      </div>
+      <div class="card-lahmeh">
+        <h3>طرق الدفع</h3>
+        <div class="statement-row"><span>نقدي</span><span class="amt green">${cash} ش</span></div>
+        <div class="statement-row"><span>دين</span><span class="amt red">${debt} ش</span></div>
+        <div class="statement-row"><span>بنكي</span><span class="amt" style="color:var(--blue);font-weight:700">${bank} ش</span></div>
+      </div>`;
+  } else if(t==='purchases'){
+    const total=state.purchases.reduce((s,p)=>s+p.total,0);
+    const paid=state.purchases.reduce((s,p)=>s+p.paid,0);
+    const disc=state.purchases.reduce((s,p)=>s+p.discount,0);
+    const debt=state.purchases.reduce((s,p)=>s+p.remaining,0);
+    const pending=state.purchases.filter(p=>p.status==='pending').reduce((s,p)=>s+p.remaining,0);
+    c.innerHTML=`
+      <div class="stat-grid">
+        <div class="stat-card"><div class="label">إجمالي المشتريات</div><div class="value">${total} <small>ش</small></div></div>
+        <div class="stat-card green"><div class="label">المدفوع</div><div class="value">${paid} <small>ش</small></div></div>
+        <div class="stat-card amber"><div class="label">الخصومات</div><div class="value">${disc} <small>ش</small></div></div>
+        <div class="stat-card red"><div class="label">دين الموردين</div><div class="value">${debt} <small>ش</small></div></div>
+      </div>
+      <div class="card-lahmeh">
+        <h3>تفاصيل</h3>
+        <div class="statement-row"><span>معلّق (لم يُدفع بعد)</span><span class="amt" style="color:var(--amber);font-weight:700">${pending} ش</span></div>
+        <div class="statement-row"><span>رصيد أول المدة</span><span class="amt">${state.purchases.filter(p=>p.type==='opening_balance').reduce((s,p)=>s+p.total,0)} ش</span></div>
+      </div>`;
+  } else {
+    const total=state.customers.reduce((s,c)=>s+c.debt,0);
+    const supTotal=state.suppliers.reduce((s,c)=>s+c.balance,0);
+    c.innerHTML=`
+      <div class="stat-grid">
+        <div class="stat-card amber"><div class="label">ديون الزبائن</div><div class="value">${total} <small>ش</small></div></div>
+        <div class="stat-card blue"><div class="label">ديون الموردين</div><div class="value">${supTotal} <small>ش</small></div></div>
+      </div>
+      <div class="card-lahmeh">
+        <h3>الزبائن المدينون</h3>
+        ${state.customers.filter(c=>c.debt>0).map(c=>`
+          <div class="list-item" onclick="openStatement(${c.id})" style="cursor:pointer">
+            <div class="avatar">👤</div>
+            <div class="info"><div class="name">${c.name}</div><div class="sub">${c.phone}</div></div>
+            <div class="amount red">${c.debt} ش</div>
+          </div>`).join('')||'<div class="empty"><p>لا ديون</p></div>'}
+      </div>`;
+  }
+}
+
+/* ================= SETTINGS ================= */
+function renderSettings(){
+  document.getElementById('productsSettings').innerHTML=state.products.map(p=>{
+    const cat=CATEGORIES.find(c=>c.id===p.cat);
+    return `<div class="list-item">
+      <div class="avatar" style="background:${cat?.color}20;color:${cat?.color}">${cat?.name[0]||'?'}</div>
+      <div class="info"><div class="name">${p.name}</div><div class="sub">${p.price} ش/كغ · ${cat?.name||''}</div></div>
+      <button class="btn-lahmeh sm ghost" onclick="openProductModal(${p.id})">تعديل</button>
+    </div>`;}).join('');
+}
+
+/* ================= MODALS ================= */
+function openModal(html){
+  document.getElementById('modalSheet').innerHTML=html;
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal(){document.getElementById('modal').classList.remove('show');}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+
+function openMoreModal(){
+  openModal(`<h3>المزيد</h3>
+    <button class="quick-btn" style="width:100%;margin-bottom:8px" onclick="closeModal();go('purchases')"><i class="bi bi-cart-check"></i> المشتريات</button>
+    <button class="quick-btn" style="width:100%;margin-bottom:8px" onclick="closeModal();go('stock')"><i class="bi bi-archive"></i> المخزون</button>
+    <button class="quick-btn" style="width:100%;margin-bottom:8px" onclick="closeModal();go('expenses')"><i class="bi bi-receipt"></i> المصروفات</button>
+    <button class="quick-btn" style="width:100%;margin-bottom:8px" onclick="closeModal();go('reports')"><i class="bi bi-bar-chart"></i> التقارير</button>
+    <button class="quick-btn" style="width:100%;margin-bottom:8px" onclick="closeModal();go('settings')"><i class="bi bi-gear"></i> الإعدادات</button>`);
+}
+function openCustomerModal(fromSell){
+  openModal(`<h3>زبون جديد</h3>
+    <label class="form-label-lahmeh">الاسم</label>
+    <input class="form-control-lahmeh" id="mCName">
+    <label class="form-label-lahmeh" style="margin-top:10px">الهاتف</label>
+    <input class="form-control-lahmeh" id="mCPhone">
+    <button class="btn-lahmeh" style="margin-top:12px" onclick="saveCustomer(${fromSell?'true':'false'})">حفظ</button>`);
+}
+function saveCustomer(fromSell){
+  const name=document.getElementById('mCName').value.trim();
+  const phone=document.getElementById('mCPhone').value.trim();
+  if(!name){toast('أدخل الاسم','error');return;}
+  const c={id:Date.now(),name,phone,debt:0};
+  state.customers.push(c);
+  closeModal();toast('تمت الإضافة');renderLedger();
+  if(fromSell){renderSell();document.getElementById('sellCustomer').value=c.id;}
+}
+function openSupplierModal(fromPurchase){
+  openModal(`<h3>مورد جديد</h3>
+    <label class="form-label-lahmeh">الاسم</label>
+    <input class="form-control-lahmeh" id="mSName">
+    <label class="form-label-lahmeh" style="margin-top:10px">الهاتف</label>
+    <input class="form-control-lahmeh" id="mSPhone">
+    <button class="btn-lahmeh" style="margin-top:12px" onclick="saveSupplier(${fromPurchase?'true':'false'})">حفظ</button>`);
+}
+function saveSupplier(fromPurchase){
+  const name=document.getElementById('mSName').value.trim();
+  const phone=document.getElementById('mSPhone').value.trim();
+  if(!name){toast('أدخل الاسم','error');return;}
+  const s={id:Date.now(),name,phone,balance:0};
+  state.suppliers.push(s);
+  closeModal();toast('تمت الإضافة');renderLedger();
+  if(fromPurchase){renderPurchaseSupplierSelect(s.id);}
+}
+function renderPurchaseSupplierSelect(selectedId){
+  const sel=document.getElementById('pSupplier');
+  if(!sel) return;
+  sel.innerHTML='<option value="">اختر المورد...</option>'+
+    state.suppliers.map(s=>`<option value="${s.id}" ${s.id==selectedId?'selected':''}>${s.name}</option>`).join('');
+}
+function openOrderModal(){
+  openModal(`<h3>طلب جديد</h3>
+    <label class="form-label-lahmeh">اسم الزبون</label>
+    <input class="form-control-lahmeh" id="mOName">
+    <label class="form-label-lahmeh" style="margin-top:10px">الهاتف</label>
+    <input class="form-control-lahmeh" id="mOPhone">
+    <label class="form-label-lahmeh" style="margin-top:10px">الصنف</label>
+    <select class="form-control-lahmeh" id="mOProduct">
+      ${state.products.map(p=>`<option>${p.name}</option>`).join('')}
+    </select>
+    <label class="form-label-lahmeh" style="margin-top:10px">الوزن (كغ)</label>
+    <input type="number" class="form-control-lahmeh" id="mOQty" step="0.1">
+    <label class="form-label-lahmeh" style="margin-top:10px">وقت الاستلام</label>
+    <input class="form-control-lahmeh" id="mOTime" placeholder="مثال: 1:30 م">
+    <button class="btn-lahmeh" style="margin-top:12px" onclick="saveOrder()">حفظ</button>`);
+}
+function saveOrder(){
+  const customer=document.getElementById('mOName').value.trim();
+  const phone=document.getElementById('mOPhone').value.trim();
+  const product=document.getElementById('mOProduct').value;
+  const qty=parseFloat(document.getElementById('mOQty').value)||0;
+  const time=document.getElementById('mOTime').value.trim()||'—';
+  if(!customer||qty<=0){toast('أكمل البيانات','error');return;}
+  state.orders.push({id:Date.now(),customer,phone,product,qty,time,status:'preparing',date:'today'});
+  closeModal();toast('تم حفظ الطلب');renderOrders();renderHome();
+}
+function openPayModal(id){
+  const c=state.customers.find(x=>x.id===id);
+  openModal(`<h3>سداد — ${c.name}</h3>
+    <div class="alert-lahmeh warning">الدين الحالي: <strong>${c.debt} شيكل</strong></div>
+    <label class="form-label-lahmeh">المبلغ المسدد</label>
+    <input type="number" class="form-control-lahmeh" id="mPayAmount" placeholder="0">
+    <button class="btn-lahmeh green" style="margin-top:12px" onclick="savePay(${id})">تأكيد السداد</button>`);
+}
+function savePay(id){
+  const amt=parseFloat(document.getElementById('mPayAmount').value)||0;
+  const c=state.customers.find(x=>x.id===id);
+  if(amt<=0){toast('أدخل المبلغ','error');return;}
+  c.debt=Math.max(0,c.debt-amt);
+  addStatement(id,{type:'payment',desc:'سداد',amount:amt,date:new Date()});
+  closeModal();toast('تم السداد');renderLedger();renderHome();
+}
+
+/* ================= INIT ================= */
+renderHome();
+renderSell();
+</script>
+</body>
+</html>
